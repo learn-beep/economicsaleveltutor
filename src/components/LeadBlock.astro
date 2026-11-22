@@ -1,14 +1,14 @@
 ---
 import { waLink } from '../lib/site';
 import site from '../data/site.json';
-const { context = 'site', line = 'Essays stuck in Level 2, or losing the easy marks in Section A? Book a trial session with Lianne, a former Edexcel examiner.' } = Astro.props;
+const { context = 'site', line = 'Essays stuck in Level 2, or losing the easy marks in Section A? Book a trial session with Liane, a former Edexcel examiner.' } = Astro.props;
 ---
 <section class="lead-block" id="tutor">
   <h2>Work with an Edexcel economics tutor</h2>
   <p>{line}</p>
   <div class="btn-row">
     <a class="btn btn-wa" href={waLink(context)} rel="noopener">Message us on WhatsApp</a>
-    <a class="btn" href="/tutors/">About Lianne</a>
+    <a class="btn" href="/tutors/">About Liane</a>
   </div>
   <details class="form-toggle">
     <summary>Prefer email? Send an enquiry</summary>
