@@ -12,6 +12,7 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
   <h1>Edexcel A-level Economics, one topic at a time</h1>
   <p>{current.toLocaleString()} question parts from {allPapers.length} Pearson Edexcel Economics A papers from June 2016 to {latest}, sorted by topic, with the data, the mark scheme and the examiner's comment one tap away. Free, no sign-up.</p>
   <p class="muted">Pearson Edexcel A-level 9EC0 and AS 8EC0. Themes 1 and 2 are the AS content; Themes 3 and 4 are A-level only. The June 2026 papers will be added when Pearson publishes them.</p>
+  <p class="board-note">Studying AQA (7136 / 7135)? <a href={'/a' + 'qa/'}>Go to the AQA section</a>: every AQA paper since 2017, sorted by the same topics, with mark schemes and examiners' comments.</p>
 
   <div class="progress-box" id="progress" hidden>
     <strong>Your progress</strong>

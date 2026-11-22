@@ -1,0 +1,68 @@
+{
+ "topic": "monetary-policy",
+ "name": "Central banks and monetary policy",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Monetary policy",
+   "definition": "Changes to interest rates, the money supply and the exchange rate by the central bank to influence aggregate demand and meet the government's objectives, mainly low and stable inflation.",
+   "examiner": "In the UK the Bank of England's Monetary Policy Committee sets Bank Rate to meet the 2% CPI inflation target."
+  },
+  {
+   "term": "Bank Rate",
+   "definition": "The interest rate the Bank of England pays on reserves held by commercial banks, which influences the interest rates banks charge and pay across the economy.",
+   "examiner": "Name it correctly; it is the main monetary policy instrument."
+  },
+  {
+   "term": "Transmission mechanism",
+   "definition": "The chain through which a change in Bank Rate affects aggregate demand and inflation: market interest rates, asset prices, expectations and the exchange rate, then consumption, investment and net exports.",
+   "examiner": "A full chain is what earns the analysis marks. Each link should follow from the last."
+  },
+  {
+   "term": "Quantitative easing (QE)",
+   "definition": "The central bank creating new money to buy financial assets, mainly government bonds, to lower long-term interest rates and raise asset prices and spending.",
+   "examiner": "Used when Bank Rate is already close to zero. Evaluate: the effect on inflation and on inequality through asset prices."
+  },
+  {
+   "term": "Lender of last resort",
+   "definition": "The central bank's role of lending to banks that cannot get funds elsewhere, to prevent a bank failure spreading through the financial system.",
+   "examiner": "Link to moral hazard: banks may take more risk if they expect to be rescued."
+  },
+  {
+   "term": "Inflation target",
+   "definition": "The rate of inflation the central bank is required to aim for; in the UK, 2% on the CPI.",
+   "examiner": "Know the symmetric target and the open-letter rule when inflation is more than 1 percentage point either side."
+  },
+  {
+   "term": "Time lags",
+   "definition": "The delay between a change in monetary policy and its full effect on output and inflation, often 18 months to two years.",
+   "examiner": "A standard evaluation point, along with confidence and how far changes in Bank Rate are passed on."
+  },
+  {
+   "term": "Liquidity",
+   "definition": "How easily an asset can be turned into cash without loss of value.",
+   "examiner": "Banks trade off liquidity against profitability. Reserves at the central bank are liquid assets; retained profit is not an asset."
+  },
+  {
+   "term": "Commercial bank",
+   "definition": "A bank that accepts deposits from and makes loans to households and firms, and creates credit when it lends.",
+   "examiner": "Distinguish from an investment bank, which deals in securities and advises companies."
+  },
+  {
+   "term": "Systemic risk",
+   "definition": "The risk that the failure of one financial institution spreads to others and threatens the whole financial system.",
+   "examiner": "Behind the regulation of the financial system: capital and liquidity requirements and stress tests."
+  },
+  {
+   "term": "Real interest rate",
+   "definition": "The nominal interest rate minus the rate of inflation.",
+   "examiner": "A negative real rate rewards borrowers and penalises savers."
+  },
+  {
+   "term": "Exchange rate channel",
+   "definition": "A cut in interest rates tends to depreciate the currency, making exports cheaper and imports dearer, which raises aggregate demand and import prices.",
+   "examiner": "Use the extract's exchange-rate figures if there are any."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+---
+<Base title="AQA A-level Economics mini-mock builder: timed papers from real questions" description="Build a timed mock from real AQA Economics past-paper questions in the shape of Paper 1, 2 or 3 or the AS papers: a whole context with its extracts, a Section B essay, the multiple choice and the Paper 3 investigation. Play it on screen or print it with the mark schemes." context="mock" leadLine="Want a mock marked properly and gone through? Message us.">
+  <h1>Mini-mock builder</h1>
+  <p>Assembles a paper from real AQA questions in the shape of the exam. A-level Papers 1 and 2 are one data-response context (Section A, 40 marks) and one essay (Section B, a 15-mark and a 25-mark question). Paper 3 is thirty multiple-choice questions (Section A) and the investigation (Section B, 50 marks). The AS papers are twenty multiple-choice questions and one data-response context (50 marks). Contexts, essays and the investigation are kept whole, so the extracts match the parts. Timed at the exam's pace: 1.5 minutes a mark at A level, about 1.3 at AS.</p>
+  <div class="panel" id="setup">
+    <h3>Paper</h3>
+    <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1 (markets and market failure)</button><button class="chip" type="button" data-v="Paper 2">Paper 2 (national and international economy)</button><button class="chip" type="button" data-v="Paper 3">Paper 3 (economic principles and issues)</button></div>
+    <h3>Level</h3>
+    <div class="chips" data-group="level"><button class="chip" type="button" data-v="A level" aria-pressed="true">A level</button><button class="chip" type="button" data-v="AS">AS</button></div>
+    <h3>Length</h3>
+    <div class="chips" data-group="part"><button class="chip" type="button" data-v="A" aria-pressed="true">Section A only</button><button class="chip" type="button" data-v="B">Section B only</button><button class="chip" type="button" data-v="full">Full paper</button></div>
+    <p class="muted" id="shape"></p>
+    <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>
+  </div>
+  <div id="paper" hidden>
+    <div class="playbar"><span id="title"></span><span class="timer" id="timer"></span><span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start timer</button> <button class="btn" type="button" id="print"><Icon name="printer" />Print</button> <button class="btn" type="button" id="share"><Icon name="link" />Copy link</button></span></div>
+    <div id="cards"></div>
+    <div class="btn-row"><button class="btn btn-accent" type="button" id="rebuild">Build another</button></div>
+  </div>
+  <script>
+    import { loadBank, card, shuffle, fmtTime } from '../../scripts/player.js';
+    const $ = (s) => document.querySelector(s);
+    const sel = { paper: 'Paper 1', level: 'A level', part: 'A' };
+    let bank = null, timer = null, secs = 0;
+    const SHAPES = {
+      'A level|Paper 1': { A: 'One whole data-response context: four parts worth 2, 4, 9 and 25 marks, with its extracts (40 marks, 1 hour).', B: 'One whole Section B essay: a 15-mark and a 25-mark question (40 marks, 1 hour).', full: 'A context and an essay (80 marks, 2 hours).' },
+      'A level|Paper 3': { A: 'Thirty multiple-choice questions drawn from past Paper 3s (30 marks, 45 minutes).', B: 'One whole investigation with its extracts: 10, 15 and 25 marks (50 marks, 1 hour 15).', full: 'Thirty multiple-choice questions and an investigation (80 marks, 2 hours).' },
+      'AS|Paper 1': { A: 'Twenty multiple-choice questions (20 marks, about 26 minutes).', B: 'One whole data-response context with its extracts: six parts from a 3-mark definition to a 25-mark evaluation (50 marks, about 64 minutes).', full: 'Twenty multiple-choice questions and a context (70 marks, 1 hour 30).' },
+    };
+    SHAPES['A level|Paper 2'] = SHAPES['A level|Paper 1']; SHAPES['AS|Paper 2'] = SHAPES['AS|Paper 1'];
+    function shape() {
+      if (sel.level === 'AS' && sel.paper === 'Paper 3') { $('#shape').textContent = 'There is no AS Paper 3; the AS papers are Paper 1 (markets) and Paper 2 (the national economy).'; return; }
+      $('#shape').textContent = SHAPES[`${sel.level}|${sel.paper}`][sel.part];
+    }
+    document.querySelectorAll('[data-group]').forEach((g) => g.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { g.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); sel[g.dataset.group] = b.dataset.v; shape(); })));
+    shape();
+    loadBank().then((b) => { bank = b; });
+    const byQ = (a, b) => a.q.localeCompare(b.q, undefined, { numeric: true });
+    const groupsOf = (qs) => { const m = new Map(); for (const q of qs) { if (!q.sg) continue; if (!m.has(q.sg)) m.set(q.sg, []); m.get(q.sg).push(q); } return [...m.values()].map((g) => g.sort(byQ)); };
+    const pace = () => (sel.level === 'AS' ? 77 : 90);
+    $('#build').addEventListener('click', () => {
+      if (!bank) return;
+      if (sel.level === 'AS' && sel.paper === 'Paper 3') return;
+      const pool = bank.q.filter((q) => q.c && q.l === sel.level && q.p === sel.paper);
+      const groups = shuffle(groupsOf(pool).filter((g) => g.every((q) => q.c)));
+      const mcqs = shuffle(pool.filter((q) => q.f === 'Multiple choice'));
+      const kind = (g, k) => (g[0].sn || '').startsWith(k);
+      let A = [], B = [];
+      if (sel.level === 'AS') { A = mcqs.slice(0, 20); B = groups.find((g) => kind(g, 'Context')) || []; }
+      else if (sel.paper === 'Paper 3') { A = mcqs.slice(0, 30); B = groups.find((g) => kind(g, 'Investigation')) || []; }
+      else { A = groups.find((g) => kind(g, 'Context')) || []; B = groups.find((g) => kind(g, 'Essay')) || []; }
+      const picked = sel.part === 'A' ? A : sel.part === 'B' ? B : A.concat(B);
+      if (!picked.length) { $('#shape').textContent = 'Nothing matched; try another combination.'; return; }
+      show(picked, `${sel.level} ${sel.paper}`);
+      location.hash = 'set=' + picked.map((q) => q.id).join(',');
+    });
+    function show(picked, label) {
+      const total = picked.reduce((a, q) => a + q.m, 0);
+      $('#setup').hidden = true; $('#paper').hidden = false;
+      $('#title').textContent = `${label}: ${picked.length} parts, ${total} marks`;
+      secs = Math.round(total * pace()); $('#timer').textContent = fmtTime(secs); if (timer) clearInterval(timer);
+      const holder = $('#cards'); holder.innerHTML = ''; let lastG = null;
+      picked.forEach((q, n) => { const c = card(q); c.querySelector('.meta strong').textContent = `Part ${n + 1} (from ${q.s} ${q.l === 'AS' ? 'AS ' : ''}${q.p} Q${q.q})`; if (q.sg && q.sg === lastG) { const st = c.querySelector('details.stem'); if (st) st.remove(); } lastG = q.sg; holder.appendChild(c); });
+      window.scrollTo({ top: 0 });
+    }
+    $('#share').addEventListener('click', async () => { const url = location.href.split('#')[0] + location.hash; try { await navigator.clipboard.writeText(url); window.maltToast && window.maltToast('Link copied'); } catch { prompt('Copy this link', url); } });
+    loadBank().then(() => { const m = location.hash.match(/set=([^&]+)/); if (!m || !bank) return; const picked = m[1].split(',').map((id) => bank.q.find((q) => q.id === id)).filter(Boolean); if (picked.length) show(picked, 'Shared mock'); });
+    $('#starttimer').addEventListener('click', () => { if (timer) clearInterval(timer); timer = setInterval(() => { secs--; $('#timer').textContent = fmtTime(Math.max(secs, 0)); if (secs <= 0) { clearInterval(timer); $('#timer').textContent = "Time's up"; } }, 1000); });
+    $('#print').addEventListener('click', () => { document.querySelectorAll('#cards img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); }); document.querySelectorAll('#cards details.stem').forEach((d) => { d.open = true; }); setTimeout(() => window.print(), 300); });
+    $('#rebuild').addEventListener('click', () => { if (timer) clearInterval(timer); $('#paper').hidden = true; $('#setup').hidden = false; window.scrollTo({ top: 0 }); });
+  </script>
+</Base>

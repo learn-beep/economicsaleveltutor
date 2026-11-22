@@ -1,0 +1,102 @@
+{
+ "source": "AQA's published subject grade boundaries (June 2023\u20132025 from AQA's documents; June 2022 and June 2026 from published tables of AQA's figures). A level out of 240 (three 80-mark papers), AS out of 140 (two 70-mark papers), raw marks with no weighting.",
+ "alevel": [
+  {
+   "series": "June 2026",
+   "max": 240,
+   "A*": 178,
+   "A": 154,
+   "B": 132,
+   "C": 110,
+   "D": 88,
+   "E": 66
+  },
+  {
+   "series": "June 2025",
+   "max": 240,
+   "A*": 177,
+   "A": 153,
+   "B": 130,
+   "C": 107,
+   "D": 84,
+   "E": 61
+  },
+  {
+   "series": "June 2024",
+   "max": 240,
+   "A*": 173,
+   "A": 149,
+   "B": 127,
+   "C": 105,
+   "D": 83,
+   "E": 61
+  },
+  {
+   "series": "June 2023",
+   "max": 240,
+   "A*": 182,
+   "A": 156,
+   "B": 132,
+   "C": 108,
+   "D": 85,
+   "E": 62
+  },
+  {
+   "series": "June 2022",
+   "max": 240,
+   "A*": 175,
+   "A": 151,
+   "B": 125,
+   "C": 100,
+   "D": 75,
+   "E": 50
+  }
+ ],
+ "as": [
+  {
+   "series": "June 2026",
+   "max": 140,
+   "A": 96,
+   "B": 86,
+   "C": 76,
+   "D": 67,
+   "E": 58
+  },
+  {
+   "series": "June 2025",
+   "max": 140,
+   "A": 102,
+   "B": 91,
+   "C": 80,
+   "D": 69,
+   "E": 59
+  },
+  {
+   "series": "June 2024",
+   "max": 140,
+   "A": 97,
+   "B": 87,
+   "C": 77,
+   "D": 67,
+   "E": 57
+  },
+  {
+   "series": "June 2023",
+   "max": 140,
+   "A": 99,
+   "B": 89,
+   "C": 79,
+   "D": 69,
+   "E": 60
+  },
+  {
+   "series": "June 2022",
+   "max": 140,
+   "A": 96,
+   "B": 84,
+   "C": 72,
+   "D": 60,
+   "E": 49
+  }
+ ]
+}

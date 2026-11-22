@@ -1,0 +1,68 @@
+{
+ "topic": "fiscal-policy",
+ "name": "Fiscal policy",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Fiscal policy",
+   "definition": "The use of government spending and taxation to influence aggregate demand and the supply side of the economy.",
+   "examiner": "AQA also expects its microeconomic uses: taxes and spending to change incentives and the distribution of income."
+  },
+  {
+   "term": "Budget deficit",
+   "definition": "When government spending is greater than tax revenue in a year.",
+   "examiner": "A flow. The national debt is a stock."
+  },
+  {
+   "term": "National debt",
+   "definition": "The total amount the government owes, built up from past deficits.",
+   "examiner": "Usually expressed as a percentage of GDP; read the units in the data."
+  },
+  {
+   "term": "Cyclical deficit",
+   "definition": "The part of the budget deficit caused by the economic cycle: lower tax revenue and higher welfare spending in a downturn.",
+   "examiner": "It disappears as the economy recovers."
+  },
+  {
+   "term": "Structural deficit",
+   "definition": "The part of the deficit that would remain even if the economy were at full capacity, which has to be closed by policy.",
+   "examiner": "The distinction matters when evaluating austerity."
+  },
+  {
+   "term": "Automatic stabilisers",
+   "definition": "Taxes and benefits that change automatically with economic activity and so reduce fluctuations in aggregate demand without a policy decision.",
+   "examiner": "Progressive income tax and unemployment benefits are the examples to use."
+  },
+  {
+   "term": "Discretionary fiscal policy",
+   "definition": "Deliberate changes in government spending or tax rates to influence aggregate demand.",
+   "examiner": "Evaluate: time lags, the size of the multiplier, crowding out and the state of the public finances."
+  },
+  {
+   "term": "Progressive tax",
+   "definition": "A tax that takes a larger percentage of income as income rises.",
+   "examiner": "Income tax in the UK; link to the distribution of income."
+  },
+  {
+   "term": "Regressive tax",
+   "definition": "A tax that takes a smaller percentage of income as income rises, such as VAT measured against income.",
+   "examiner": "A common multiple-choice distractor: a flat-rate tax is proportional, not regressive."
+  },
+  {
+   "term": "Direct tax",
+   "definition": "A tax on income or wealth, paid directly to the government by the person or firm it is levied on.",
+   "examiner": "Examples: income tax, corporation tax, inheritance tax."
+  },
+  {
+   "term": "Indirect tax",
+   "definition": "A tax on spending on goods and services, collected through firms.",
+   "examiner": "Specific (per unit) or ad valorem (a percentage of price); they shift the supply curve differently."
+  },
+  {
+   "term": "Crowding out",
+   "definition": "When higher government borrowing raises interest rates or uses resources that the private sector would have used, reducing private spending.",
+   "examiner": "Strongest when the economy is close to full capacity; weak in a recession with spare capacity."
+  }
+ ]
+}

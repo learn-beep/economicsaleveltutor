@@ -25,7 +25,7 @@ export function card(q, opts = {}) {
   const levels = LEVELS[q.m] || [[1, Math.round(q.m * 0.3)], [2, Math.round(q.m * 0.6)], [3, Math.round(q.m * 0.9)]];
   el.innerHTML = `
     <div class="meta"><strong>${esc(q.s)} · ${q.l === 'AS' ? 'AS ' : ''}${esc(q.p)} · Q${esc(q.q)}</strong><span>${q.m} mark${q.m === 1 ? '' : 's'}</span>${q.ao ? `<span>${esc(q.ao)}</span>` : ''}${q.f ? `<span>${esc(q.f)}</span>` : ''}${pill}</div>
-    ${q.st ? `<details class="stem"><summary>${iconSvg('file')}Data and extracts for question ${esc(String(q.q).replace(/\(.*$/, ''))}</summary><img class="crop" data-src="${q.st}" alt="Data and extracts" decoding="async"></details>` : ''}
+    ${q.st ? `<details class="stem"><summary>${iconSvg('file')}${q.sn ? `${esc(q.sn)}: extracts and data${q.sa && q.sa.length ? ` (students answer ${esc([q.sn, ...q.sa].join(' or '))})` : ''}` : `Data and extracts for question ${esc(String(q.q).replace(/\(.*$/, ''))}`}</summary>${[].concat(q.st).map((u) => `<img class="crop" data-src="${u}" alt="Data and extracts" decoding="async">`).join('')}</details>` : ''}
     ${q.c ? `<img class="crop" src="${q.c}" alt="Question ${esc(q.q)}, ${esc(q.s)} ${esc(q.p)}" decoding="async">` : ''}
     ${isMcq && opts.mcq ? `<div class="markrow mcqrow"><span>Your answer:</span>${['A', 'B', 'C', 'D', 'E'].slice(0, Math.max(4, ...q.ans.map((a) => a.charCodeAt(0) - 64))).map((L) => `<button class="chip" type="button" data-opt="${L}">${L}</button>`).join('')}</div><p class="text mcqfb" hidden></p>` : ''}
     <div class="actions">
@@ -34,17 +34,17 @@ export function card(q, opts = {}) {
       ${q.e ? `<button class="btn" type="button" data-reveal="er" aria-expanded="false">${iconSvg('comment')}Examiner's comment</button>` : ''}
     </div>
     ${isMcq ? `<div class="reveal" data-panel="ans" hidden><h4>Answer</h4><p><strong>${q.ans.join(' and ')}</strong></p></div>` : ''}
-    ${q.ms ? `<div class="reveal" data-panel="ms" hidden><h4>Mark scheme</h4><div class="ms-wrap"><img class="crop" data-src="${q.ms}" alt="Mark scheme" decoding="async"></div>
+    ${q.ms ? `<div class="reveal" data-panel="ms" hidden><h4>Mark scheme</h4><div class="ms-wrap"><img class="crop" data-src="${q.ms}" alt="Mark scheme" decoding="async"></div>${q.gc ? `<p class="muted">The levels grid used for this question:</p><img class="crop" data-src="${q.gc}" alt="Levels of response marking grid" decoding="async">` : ''}
       ${opts.mark && !isMcq ? (isEssay
         ? `<div class="markrow"><span>Level you'd award:</span>${levels.map(([l, mk]) => `<button class="chip" type="button" data-mark="${mk}">Level ${l}</button>`).join('')}<button class="chip" type="button" data-mark="0">0</button></div>`
         : `<div class="markrow"><span>Marks you earned:</span>${Array.from({ length: q.m + 1 }, (_, i) => `<button class="chip" type="button" data-mark="${i}">${i}</button>`).join('')}</div>`) : ''}</div>` : ''}
     ${q.e ? `<div class="reveal" data-panel="er" hidden><h4>Examiner's comment</h4><p>${esc(q.e)}${q.e.endsWith('…') ? ` <a href="/questions/${q.t[0]}/#${q.id}">Read the full comment</a>` : ''}</p></div>` : ''}`;
   el.querySelectorAll('[data-reveal]').forEach((btn) => btn.addEventListener('click', () => {
     const panel = el.querySelector(`[data-panel="${btn.dataset.reveal}"]`);
-    const img = panel.querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+    panel.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
     const open = panel.hasAttribute('hidden'); panel.toggleAttribute('hidden', !open); btn.setAttribute('aria-expanded', String(open));
   }));
-  el.querySelectorAll('details.stem').forEach((d) => d.addEventListener('toggle', () => { if (!d.open) return; const img = d.querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }, { once: true }));
+  el.querySelectorAll('details.stem').forEach((d) => d.addEventListener('toggle', () => { if (!d.open) return; d.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); }); }, { once: true }));
   el.querySelectorAll('[data-mark]').forEach((b) => b.addEventListener('click', () => {
     el.querySelectorAll('[data-mark]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
     opts.onMark && opts.onMark(Number(b.dataset.mark));

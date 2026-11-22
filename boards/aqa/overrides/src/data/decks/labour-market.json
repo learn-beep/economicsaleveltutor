@@ -1,0 +1,68 @@
+{
+ "topic": "labour-market",
+ "name": "The labour market",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Derived demand",
+   "definition": "Demand for labour comes from the demand for the goods and services that labour produces.",
+   "examiner": "Do not confuse it with joint demand. If demand for the product falls, demand for labour falls."
+  },
+  {
+   "term": "Marginal revenue product (MRP)",
+   "definition": "The extra revenue a firm earns from employing one more worker: marginal physical product multiplied by marginal revenue.",
+   "examiner": "In marginal productivity theory the MRP curve is the firm's demand for labour."
+  },
+  {
+   "term": "Marginal productivity theory",
+   "definition": "The theory that a profit-maximising firm employs workers up to the point where the wage equals the marginal revenue product of labour.",
+   "examiner": "Evaluate: MRP is hard to measure for many jobs, especially in the public sector."
+  },
+  {
+   "term": "Elasticity of demand for labour",
+   "definition": "How much the quantity of labour demanded changes when the wage changes; higher when labour is a large share of costs, easy to replace with capital, or demand for the product is elastic.",
+   "examiner": "Often the 'extent' in an 'explain how and to what extent' question."
+  },
+  {
+   "term": "Supply of labour",
+   "definition": "The number of workers willing and able to work in an occupation at each wage, influenced by the wage, working conditions, qualifications and training needed, and non-monetary factors.",
+   "examiner": "Use the non-monetary factors from the extract when the question asks about a particular job."
+  },
+  {
+   "term": "Wage differentials",
+   "definition": "Differences in wages between occupations, industries, regions or groups, caused by differences in demand and supply of labour and by imperfections such as monopsony, trade unions and discrimination.",
+   "examiner": "Explain each one with demand and supply first, then the imperfection."
+  },
+  {
+   "term": "Monopsony",
+   "definition": "A market with a single (dominant) buyer of labour, which can pay a wage below MRP and employ fewer workers than a competitive market would.",
+   "examiner": "The marginal cost of labour lies above the supply curve. Draw it."
+  },
+  {
+   "term": "Trade union",
+   "definition": "An organisation of workers that bargains collectively with employers over pay and conditions.",
+   "examiner": "In a competitive market a union wage cuts employment; facing a monopsonist, a union can raise both wages and employment."
+  },
+  {
+   "term": "National Minimum Wage",
+   "definition": "A legal minimum hourly wage (the National Living Wage for older workers), set above the equilibrium wage in some labour markets.",
+   "examiner": "Evaluate with the elasticity of demand for labour, monopsony, and the evidence on employment effects."
+  },
+  {
+   "term": "Labour market discrimination",
+   "definition": "When workers with the same productivity are treated differently in pay or employment because of a characteristic such as gender or ethnicity.",
+   "examiner": "Show it as a lower demand curve for the group discriminated against; the effects on the economy as a whole are also creditworthy."
+  },
+  {
+   "term": "Occupational immobility",
+   "definition": "When workers cannot easily move between jobs because they lack the skills or qualifications needed.",
+   "examiner": "Training and education are the supply-side answers; link to structural unemployment."
+  },
+  {
+   "term": "Geographical immobility",
+   "definition": "When workers cannot easily move between areas to find work, because of housing costs, family ties or lack of information.",
+   "examiner": "Use regional house price data from the extracts where it is given."
+  }
+ ]
+}

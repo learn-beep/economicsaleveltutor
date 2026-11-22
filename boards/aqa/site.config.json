@@ -1,0 +1,22 @@
+{
+ "site": {
+  "name": "A-level Economics Tutor",
+  "domain": "https://www.economicsaleveltutor.com",
+  "whatsapp": "447888786687",
+  "email": "enquiries@economicsaleveltutor.com",
+  "company": "aleveltutors.online Limited",
+  "companyNumber": "14401016",
+  "registeredOffice": "5 Northbrook Court, Northbrook Avenue, Winchester SO23 0JP",
+  "spec": "AQA AS and A-level Economics: A level 7136 and AS 7135, specification version 1.3.",
+  "examYear": 2027,
+  "board": "aqa",
+  "boardName": "AQA"
+ },
+ "paperNames": {
+  "7136-1": "Paper 1",
+  "7136-2": "Paper 2",
+  "7136-3": "Paper 3",
+  "7135-1": "Paper 1",
+  "7135-2": "Paper 2"
+ }
+}

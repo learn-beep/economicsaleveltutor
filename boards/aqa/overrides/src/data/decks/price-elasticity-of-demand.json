@@ -1,0 +1,68 @@
+{
+ "topic": "price-elasticity-of-demand",
+ "name": "Price, income and cross elasticities of demand",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Price elasticity of demand (PED)",
+   "definition": "The responsiveness of the quantity demanded of a good to a change in its own price, measured as the percentage change in quantity demanded divided by the percentage change in price.",
+   "examiner": "AQA's 2- and 3-mark definitions are marked on precision: 'responsiveness of quantity demanded to a change in price' scores; 'how demand changes when price changes' does not reach the top mark."
+  },
+  {
+   "term": "Price elastic demand",
+   "definition": "Demand where the percentage change in quantity demanded is greater than the percentage change in price, so PED is greater than 1 (ignoring the sign).",
+   "examiner": "Link it to total revenue: a price cut raises total revenue when demand is price elastic."
+  },
+  {
+   "term": "Price inelastic demand",
+   "definition": "Demand where the percentage change in quantity demanded is smaller than the percentage change in price, so PED is between 0 and 1 (ignoring the sign).",
+   "examiner": "The usual reasons: few close substitutes, a necessity, a small share of income, habit or addiction, a short time period."
+  },
+  {
+   "term": "Unit elasticity",
+   "definition": "PED of exactly 1: the percentage change in quantity demanded equals the percentage change in price, so total revenue does not change when price changes.",
+   "examiner": "Shown by a rectangular hyperbola; a straight-line demand curve has a different elasticity at every point."
+  },
+  {
+   "term": "Income elasticity of demand (YED)",
+   "definition": "The responsiveness of the quantity demanded of a good to a change in real income: percentage change in quantity demanded divided by percentage change in income.",
+   "examiner": "The sign matters here: positive for normal goods, negative for inferior goods. State the sign in the answer."
+  },
+  {
+   "term": "Normal good",
+   "definition": "A good with positive YED: demand rises when income rises.",
+   "examiner": "A luxury (income-elastic) good has YED greater than 1; a necessity has YED between 0 and 1."
+  },
+  {
+   "term": "Inferior good",
+   "definition": "A good with negative YED: demand falls as income rises, because consumers switch to preferred alternatives.",
+   "examiner": "Examples in the data are often own-brand or budget goods and bus travel; explain the switch, not just the sign."
+  },
+  {
+   "term": "Cross elasticity of demand (XED)",
+   "definition": "The responsiveness of the quantity demanded of one good to a change in the price of another: percentage change in quantity demanded of good A divided by percentage change in the price of good B.",
+   "examiner": "Positive for substitutes, negative for complements, zero for unrelated goods. The size shows how close the relationship is."
+  },
+  {
+   "term": "Substitutes",
+   "definition": "Goods in competitive demand: a rise in the price of one raises demand for the other, so XED is positive.",
+   "examiner": "Use the extract's own examples when the question refers to the data."
+  },
+  {
+   "term": "Complements",
+   "definition": "Goods in joint demand, used together: a rise in the price of one reduces demand for the other, so XED is negative.",
+   "examiner": "Joint demand is not the same as derived demand (demand for a factor of production that comes from demand for the product)."
+  },
+  {
+   "term": "Total revenue",
+   "definition": "Price multiplied by quantity sold.",
+   "examiner": "A favourite multiple-choice and calculation link with PED: check whether revenue rises or falls before choosing."
+  },
+  {
+   "term": "Significance of elasticity for firms and government",
+   "definition": "Firms use PED to set prices and predict revenue; governments use it to judge the tax revenue and the effect on consumption of an indirect tax.",
+   "examiner": "The more price inelastic the demand, the more of an indirect tax falls on consumers and the less consumption falls."
+  }
+ ]
+}

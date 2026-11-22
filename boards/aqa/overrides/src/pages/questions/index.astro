@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allTopics } from '../../lib/data';
+const groups = [
+  ['Microeconomics: individuals, firms, markets and market failure (spec 4.1, Paper 1 and Paper 3; AS Paper 1)', 'Micro', 1],
+  ['Macroeconomics: the national and international economy (spec 4.2, Paper 2 and Paper 3; AS Paper 2)', 'Macro', 2],
+];
+---
+<Base title="AQA A-level Economics questions by topic (every paper since 2017)" description="Every AQA A-level Economics (7136) and AS (7135) past-paper question since 2017 sorted into 40 topics across micro and macro, each with mark schemes, levels grids, examiners' comments and every essay title set." context="questions-index">
+  <h1>Questions by topic</h1>
+  <p>Every AQA AS and A-level Economics past-paper question since June 2017, and the specimen papers, sorted into the topics of the specification. Each topic page shows every question with its extracts, mark scheme and the examiners' comment, every essay title set, and filters by paper, year and question type. Paper 3 questions appear under whichever section they assess.</p>
+  {groups.map(([h, key, n]) => (
+    <>
+      <h2 class="strand-head">{h}</h2>
+      <ul class="topic-list">
+        {allTopics.filter((t) => t.paper === key).map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}{t.asOrA === 'A level only' && <span class="muted"> (A level only)</span>}</span><span class="strand"><span class={`badge badge-${n}`}>{key}</span> {t.parts} parts</span></a></li>)}
+      </ul>
+    </>
+  ))}
+  <h2>By question type</h2>
+  <p>Or work on a kind of question across every topic: <a href="/questions/type/multiple-choice/">multiple choice</a>, <a href="/questions/type/definitions/">definitions</a>, <a href="/questions/type/calculations/">calculations</a>, <a href="/questions/type/diagrams/">diagrams</a>, <a href="/questions/type/short-answer/">short explain questions</a>, <a href="/questions/type/extended-response/">levels-marked data-response questions</a>, <a href="/questions/type/essays/">Section B essays</a>, <a href="/questions/type/data-response/">everything that uses the extracts</a>.</p>
+</Base>

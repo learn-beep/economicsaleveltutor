@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { allQuestions, allTopics } from '../../lib/data';
+const clean = (q) => q.text.replace(/^\d\s\d\s+/, '').replace(/\s*\[\d+ marks?\]\s*$/, '').slice(0, 260);
+const essays = allQuestions.filter((q) => q.format === 'Essay').sort((a, b) => b.year - a.year || a.paper.localeCompare(b.paper) || Number(a.question) - Number(b.question));
+const dr25 = allQuestions.filter((q) => q.format !== 'Essay' && q.marks === 25).sort((a, b) => b.year - a.year);
+const byTopic = allTopics.map((t) => [t, essays.filter((q) => q.topics.includes(t.slug)), dr25.filter((q) => q.topics.includes(t.slug))]).filter(([, a, b]) => a.length + b.length);
+const n15 = essays.filter((q) => q.marks === 15).length, n25 = essays.filter((q) => q.marks === 25).length;
+---
+<Base title="Every AQA A-level Economics essay title, by topic, with a timed essay tool" description="All the Section B essay questions (15 and 25 marks) set on AQA A-level Economics Papers 1 and 2 since 2017, and every 25-mark data-response question, grouped by topic, with a timed-essay tool that reveals the mark scheme and levels grid." context="essays" leadLine="Want an examiner's eye on your essays? Message us.">
+  <h1>Every essay title, and a timed practice tool</h1>
+  <p>Section B of A-level Papers 1 and 2 offers three essays; each is a 15-mark question followed by a 25-mark question on the same theme, and students answer one essay. Here are all {n15} fifteen-mark and {n25} twenty-five-mark essay questions since 2017, and the {dr25.length} twenty-five-mark questions that end each data-response context and the Paper 3 investigation, grouped by topic. Pick one to write under timed conditions (about 22 minutes for a 15-marker and 37 for a 25-marker, the exam's pace of 1.5 minutes a mark), then open the mark scheme with its levels grid and indicative content and award yourself a level.</p>
+  <h2>Timed essay</h2>
+  <div class="panel">
+    <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
+    <div class="chips" data-group="marks"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="e15">Essay, 15 marks</button><button class="chip" type="button" data-v="e25">Essay, 25 marks</button><button class="chip" type="button" data-v="d25">Data response, 25 marks</button></div>
+    <div><button class="btn btn-accent" type="button" id="draw">Give me a title</button> <span class="muted">(random from the selected topics, or from all)</span></div>
+  </div>
+  <div id="play" hidden>
+    <div class="playbar"><span id="which"></span><span class="timer" id="timer">37:30</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
+    <div id="card"></div>
+    <div class="panel"><h3>Award yourself a level</h3><div class="markrow" id="levels"></div><p class="muted" id="levelnote"></p></div>
+  </div>
+  <h2>All titles by topic</h2>
+  {byTopic.map(([t, es, ds]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({es.length + ds.length})</span></h3>
+    <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Marks</th><th>Question</th></tr></thead>
+    <tbody>{[...es, ...ds].map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper} Q{q.question}{q.format !== 'Essay' && <span class="muted"> (data response)</span>}</td><td>{q.marks}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{clean(q)}</a></td></tr>)}</tbody></table></div></>)}
+  <script>
+    import { loadBank, card, saveScore, shuffle, fmtTime } from '../../scripts/player.js';
+    const $ = (s) => document.querySelector(s);
+    const sel = new Set(); let kind = '', bank = null, timer = null, secs = 2250, current = null;
+    // AQA levels: 25-mark questions five levels (1-5 ... 21-25); 15-mark essays three (1-5, 6-10, 11-15). Mid-level marks are saved as the score.
+    const TABLE = { 25: [0, 3, 8, 13, 18, 23], 15: [0, 3, 8, 13] };
+    const NOTE = {
+      25: 'AQA marks 25-mark questions on five levels (1–5, 6–10, 11–15, 16–20, 21–25 marks). Level 4 needs good analysis with clear chains of reasoning, good use of the data where there is any, and evaluation that reaches a supported conclusion; Level 5 does all of that throughout and justifies the judgement. <em>Levels summarised by the site, to be checked by a tutor.</em>',
+      15: 'AQA marks 15-mark essay questions on three levels (1–5, 6–10, 11–15 marks). There is no evaluation in a 15-marker: Level 3 is a well-organised answer with sound knowledge, good application and well-focused analysis with clear, logical chains of reasoning. <em>Levels summarised by the site, to be checked by a tutor.</em>',
+    };
+    document.querySelectorAll('[data-topic]').forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); on ? sel.add(b.dataset.topic) : sel.delete(b.dataset.topic); }));
+    document.querySelectorAll('[data-group="marks"] .chip').forEach((b) => b.addEventListener('click', () => { document.querySelectorAll('[data-group="marks"] .chip').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); kind = b.dataset.v; }));
+    loadBank().then((b) => { bank = b; });
+    const ok = (q) => { const essay = q.f === 'Essay'; if (!essay && q.m !== 25) return false; if (kind === 'e15') return essay && q.m === 15; if (kind === 'e25') return essay && q.m === 25; if (kind === 'd25') return !essay; return true; };
+    $('#draw').addEventListener('click', () => {
+      if (!bank) return;
+      const pool = bank.q.filter((q) => q.c && ok(q) && (!sel.size || q.t.some((t) => sel.has(t))));
+      if (!pool.length) return;
+      current = shuffle(pool)[0];
+      secs = Math.round(current.m * 90);
+      $('#play').hidden = false; $('#which').textContent = `${current.s} ${current.l === 'AS' ? 'AS ' : ''}${current.p} Q${current.q} (${current.m} marks)`; $('#timer').textContent = fmtTime(secs); if (timer) clearInterval(timer);
+      const levels = TABLE[current.m] || TABLE[25];
+      $('#levels').innerHTML = '<span>Level:</span>' + levels.slice(1).map((_, i) => `<button class="chip" type="button" data-level="${i + 1}">${i + 1}</button>`).join('');
+      $('#levelnote').innerHTML = NOTE[current.m] || NOTE[25];
+      $('#levels').querySelectorAll('[data-level]').forEach((b) => b.addEventListener('click', () => {
+        $('#levels').querySelectorAll('[data-level]').forEach((x) => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true');
+        saveScore(current.t, levels[Number(b.dataset.level)], current.m, current.id);
+      }));
+      const holder = $('#card'); holder.innerHTML = ''; holder.appendChild(card(current));
+      window.scrollTo({ top: $('#play').offsetTop - 80, behavior: 'smooth' });
+    });
+    $('#starttimer').addEventListener('click', () => { if (timer) clearInterval(timer); timer = setInterval(() => { secs--; $('#timer').textContent = fmtTime(Math.max(secs, 0)); if (secs <= 0) { clearInterval(timer); $('#timer').textContent = "Time's up"; } }, 1000); });
+  </script>
+</Base>

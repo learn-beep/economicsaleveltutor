@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hint from '../../components/Hint.astro';
+import spec from '../../data/spec.json';
+const sections = spec.filter((s) => s.statements.length);
+const total = sections.reduce((n, s) => n + s.statements.length, 0);
+const nAS = sections.reduce((n, s) => n + s.statements.filter((st) => st.as).length, 0);
+const parts = [[1, '4.1 Individuals, firms, markets and market failure (microeconomics: A-level Paper 1, AS Paper 1)'], [2, '4.2 The national and international economy (macroeconomics: A-level Paper 2, AS Paper 2)']];
+const levelPill = (lv) => lv === 'AS & A level' ? ['pill-easy', 'AS'] : lv === 'Partly A level only' ? ['pill-medium', 'AS, part A level only'] : ['pill-hard', 'A level only'];
+---
+<Base title="AQA A-level Economics specification checklist (7136): all 79 subsections, tickable" description="All 79 subsections of the AQA A-level Economics specification (7136, version 1.3) as a tickable checklist, with the AS (7135) content marked, the A-level-only points flagged and links to the past-paper questions for each topic." context="specification" leadLine="Big gaps on the checklist? A tutor can plan the order to close them.">
+  <h1>Specification checklist</h1>
+  <p>Every subsection of section 4 of the AQA AS and A-level Economics specification (7135/7136, version 1.3), with its content as AQA lists it. Tick what you're confident with; ticks are saved in this browser only. {nAS} of the {total} subsections are in the AS (7135) as well; where only some points are, the A-level-only points are marked. Paper 3 can draw on any of them.</p>
+  <Hint id="ticks" text="Ticks are saved in this browser only. The revision planner uses them to pick your weak topics." />
+  <p class="muted"><span id="done">0</span> of {total} ticked · <button class="chip" type="button" id="clear">Clear my ticks</button></p>
+  {parts.map(([n, h]) => (
+    <>
+      <h2 class="strand-head">{h}</h2>
+      {sections.filter((s) => s.theme === n).map((s) => (
+        <section>
+          <h3>{s.code} {s.title} {s.topic && <a class="small-text" href={`/questions/${s.topic}/`}>questions</a>}</h3>
+          <ul class="spec-list">
+            {s.statements.map((st) => { const [cls, txt] = levelPill(st.level); return (
+              <li><label><input type="checkbox" data-spec={st.id} /><span><strong>{st.id}</strong> {st.short}<span class={`pill ${cls}`} style="margin-left:.4rem">{txt}</span>
+                <ul class="muted small-text">{st.points.map((pt) => <li>{pt.k === 'A' && <em>A level only: </em>}{pt.t}</li>)}</ul>
+                {st.guidance && <span class="muted small-text"><em>AQA's additional information:</em> {st.guidance}</span>}</span></label></li>
+            ); })}
+          </ul>
+        </section>
+      ))}
+    </>
+  ))}
+  <script>
+    const KEY = 'malt-aqa-spec';
+    const boxes = document.querySelectorAll('input[data-spec]');
+    const done = document.getElementById('done');
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+    const paint = () => { let n = 0; boxes.forEach((b) => { b.checked = !!state[b.dataset.spec]; if (b.checked) n++; }); done.textContent = String(n); };
+    boxes.forEach((b) => b.addEventListener('change', () => { state[b.dataset.spec] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} paint(); }));
+    document.getElementById('clear').addEventListener('click', () => { state = {}; try { localStorage.removeItem(KEY); } catch {} paint(); });
+    paint();
+  </script>
+</Base>

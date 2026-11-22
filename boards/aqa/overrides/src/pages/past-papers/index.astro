@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPapers, PEARSON_MATERIALS } from '../../lib/data';
+const seriesList = [...new Set(allPapers.map((p) => p.series))];
+const cell = (series, spec, n) => allPapers.find((p) => p.series === series && p.spec === spec && p.paperNo === String(n));
+const aSeries = seriesList.filter((s) => [1, 2, 3].some((n) => cell(s, '7136', n)));
+const asSeries = seriesList.filter((s) => [1, 2].some((n) => cell(s, '7135', n)));
+---
+<Base title="AQA A-level Economics past papers (7136 and AS 7135) 2017–2025 with question-by-question tables" description="Every AQA A-level Economics (7136) and AS (7135) paper since June 2017 and the specimens, each with a question-by-question table of topics, marks and question types, the mark schemes and the examiners' comments." context="past-papers">
+  <h1>AQA A-level Economics past papers</h1>
+  <p>Every 7136 and 7135 series AQA has released, and the specimen papers. Each paper page lists every question with its topic, marks and type, and shows the questions with their extracts, mark schemes and examiners' comments.</p>
+  <p><a class="btn" href={PEARSON_MATERIALS} rel="noopener">AQA's assessment resources</a></p>
+  <h2>A level (7136)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Series</th><th>Paper 1 (markets and market failure)</th><th>Paper 2 (national and international economy)</th><th>Paper 3 (economic principles and issues)</th></tr></thead>
+    <tbody>{aSeries.map((s) => <tr><td>{s}</td>{[1, 2, 3].map((n) => { const p = cell(s, '7136', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>
+  </table></div>
+  <h2 id="as">AS (7135)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Series</th><th>Paper 1 (the operation of markets and market failure)</th><th>Paper 2 (the national economy in a global context)</th></tr></thead>
+    <tbody>{asSeries.map((s) => <tr><td>{s}</td>{[1, 2].map((n) => { const p = cell(s, '7135', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>
+  </table></div>
+  <p class="muted">AQA's own site now lists this subject's papers from November 2020; the June 2017, 2018 and 2019 A-level papers here are copies of AQA's papers from a revision site, and AQA published no examiners' reports for those series. The November 2020 and November 2021 papers are the papers printed for the cancelled summer 2020 and 2021 exams. The AS papers before November 2020 are not available. The June 2026 papers will be added when AQA releases them, expected in summer 2027.</p>
+</Base>

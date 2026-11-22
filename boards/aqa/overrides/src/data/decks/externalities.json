@@ -1,0 +1,68 @@
+{
+ "topic": "externalities",
+ "name": "Market failure and externalities",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Market failure",
+   "definition": "When the price mechanism fails to allocate scarce resources efficiently, so that economic welfare is not maximised.",
+   "examiner": "AQA separates complete market failure (a missing market, as with public goods) from partial failure (a market that over- or under-provides)."
+  },
+  {
+   "term": "Externality",
+   "definition": "A cost or benefit of production or consumption that falls on a third party and is not reflected in the market price.",
+   "examiner": "'Third party' and 'not reflected in the price' are both needed for the top mark."
+  },
+  {
+   "term": "Negative externality",
+   "definition": "An external cost: marginal social cost exceeds marginal private cost (in production) or marginal social benefit is below marginal private benefit (in consumption).",
+   "examiner": "Name the externality from the extract (pollution, congestion, noise) and say who the third party is."
+  },
+  {
+   "term": "Positive externality",
+   "definition": "An external benefit: marginal social benefit exceeds marginal private benefit, so the free market under-consumes or under-produces.",
+   "examiner": "Education, training, vaccination and research are the usual examples."
+  },
+  {
+   "term": "Marginal private cost (MPC)",
+   "definition": "The cost to the producer of one more unit of output.",
+   "examiner": "On the diagram MPC is the market supply curve."
+  },
+  {
+   "term": "Marginal social cost (MSC)",
+   "definition": "Marginal private cost plus marginal external cost: the full cost to society of one more unit.",
+   "examiner": "The vertical gap between MSC and MPC is the marginal external cost; label it."
+  },
+  {
+   "term": "Social optimum",
+   "definition": "The output at which marginal social benefit equals marginal social cost, which maximises economic welfare.",
+   "examiner": "Mark both the free-market quantity and the social optimum on the diagram."
+  },
+  {
+   "term": "Welfare loss",
+   "definition": "The loss of economic welfare from producing or consuming where MSB does not equal MSC, shown by the triangle between the curves.",
+   "examiner": "Shade the triangle that points towards the social optimum; a triangle in the wrong place is a common error."
+  },
+  {
+   "term": "Pigouvian tax",
+   "definition": "A tax equal to the marginal external cost, which internalises the externality and moves the market towards the social optimum.",
+   "examiner": "Evaluate: the external cost is hard to value in money, demand may be inelastic, and there is a risk of government failure."
+  },
+  {
+   "term": "Tradable pollution permits",
+   "definition": "Permits that allow a firm to emit a set amount of pollution and can be bought and sold, so the total is capped and firms that can cut pollution cheaply have an incentive to do so.",
+   "examiner": "Good answers explain why the cap matters and how the permit price gives the incentive."
+  },
+  {
+   "term": "Property rights",
+   "definition": "The legal ownership of a resource; where they are missing or unclear, third parties cannot charge for or prevent external costs.",
+   "examiner": "A cause of market failure in its own right on the AQA specification (4.1.8.4)."
+  },
+  {
+   "term": "Asymmetric information",
+   "definition": "When one party to a transaction knows more than the other, which can lead to the wrong quantity being traded.",
+   "examiner": "Distinguish it from imperfect information generally, and link it to over- or under-consumption."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "topic": "market-structures-and-efficiency",
+ "name": "Market structures and efficiency",
+ "checked": false,
+ "studies": [],
+ "terms": [
+  {
+   "term": "Market structure",
+   "definition": "The characteristics of a market that affect how firms behave: the number and size of firms, the type of product, barriers to entry and exit, and how much information buyers and sellers have.",
+   "examiner": "Use the spectrum: perfect competition, monopolistic competition, oligopoly, monopoly."
+  },
+  {
+   "term": "Perfect competition",
+   "definition": "A market with very many small firms selling an identical product, perfect information, and no barriers to entry or exit, so each firm is a price taker.",
+   "examiner": "Firms make normal profit in the long run, where price equals minimum average cost."
+  },
+  {
+   "term": "Price taker",
+   "definition": "A firm that cannot influence the market price and faces a horizontal (perfectly elastic) demand curve, where AR = MR = price.",
+   "examiner": "Only in perfect competition."
+  },
+  {
+   "term": "Normal profit",
+   "definition": "The minimum profit needed to keep a firm in the industry in the long run: total revenue equals total cost, including the opportunity cost of the entrepreneur.",
+   "examiner": "Normal profit is a cost, so 'zero economic profit' is not the same as making no money."
+  },
+  {
+   "term": "Supernormal profit",
+   "definition": "Profit above normal profit: average revenue above average cost.",
+   "examiner": "Without barriers to entry, supernormal profit attracts new firms and is competed away."
+  },
+  {
+   "term": "Monopolistic competition",
+   "definition": "A market with many firms selling differentiated products, with low barriers to entry, so firms have some price-setting power in the short run but make normal profit in the long run.",
+   "examiner": "In the long run AR is tangent to AC, at an output below minimum AC: excess capacity."
+  },
+  {
+   "term": "Productive efficiency",
+   "definition": "Producing at the lowest point on the average cost curve, where MC = AC.",
+   "examiner": "Also all points on a production possibility boundary."
+  },
+  {
+   "term": "Allocative efficiency",
+   "definition": "Producing the output where price equals marginal cost (P = MC), so resources are allocated to what consumers value most.",
+   "examiner": "Monopoly is allocatively inefficient because price is above marginal cost."
+  },
+  {
+   "term": "Static efficiency",
+   "definition": "Efficiency at a point in time: productive and allocative efficiency.",
+   "examiner": "Compare it with dynamic efficiency when evaluating monopoly against competition."
+  },
+  {
+   "term": "Dynamic efficiency",
+   "definition": "Improvements in efficiency over time from investment, innovation and new products and processes, often funded by supernormal profit.",
+   "examiner": "The key argument for large firms: be explicit that it needs profit plus a reason to innovate."
+  },
+  {
+   "term": "X-inefficiency",
+   "definition": "When a firm's average costs are higher than they need be because it lacks competitive pressure, so it is producing above its lowest cost curve.",
+   "examiner": "A cost of monopoly that is distinct from allocative inefficiency."
+  },
+  {
+   "term": "Barriers to entry",
+   "definition": "Anything that prevents or deters new firms from entering a market, such as economies of scale, sunk costs, brand loyalty, patents and licences, or control of resources.",
+   "examiner": "Contestability depends on barriers to entry and exit, not on the number of firms already in the market."
+  }
+ ]
+}
