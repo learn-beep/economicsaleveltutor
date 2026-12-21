@@ -24,7 +24,7 @@ const whichPaper = theme === 1 || theme === 3 ? 'Paper 1 (and Paper 3)' : 'Paper
 const asPaper = theme <= 2 ? `AS Paper ${theme}` : null;
 ---
 <Base title={`${topic.name}: Edexcel A-level Economics past-paper questions with mark schemes`} description={`Every Pearson Edexcel Economics A past-paper question on ${topic.name.toLowerCase()} since 2016 (${current.length} parts), with the data, mark schemes, examiner comments and every essay title set.`} context={`topic:${topic.slug}`}>
-  <div class="topic-head"><h1><Icon name={GROUP_ICON[topic.paper] || 'book'} class="ico h1-ico" />{topic.name} <span class={`badge badge-${theme}`}>{topic.paper}</span></h1><Motif kind={motifKind} /></div>
+  <div class="topic-head"><h1 class={`g-${theme}`}><Icon name={GROUP_ICON[topic.paper] || 'book'} class="ico h1-ico" />{topic.name} <span class={`badge badge-${theme}`}>{topic.paper}</span></h1><Motif kind={motifKind} /></div>
   <div class="where">
     <dl>
       <dt>Where it is examined</dt><dd>A-level {whichPaper}{asPaper ? `; ${asPaper}` : ''}</dd>

@@ -34,7 +34,7 @@ const badge = (t) => (t.paper === 'Micro' ? 1 : 2);
 
   <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.paper] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${badge(t)}`}>{t.paper}</span> {t.parts} parts</span></a></li>)}
+    {top.map((t) => <li class={`g-${badge(t)}`}><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.paper] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${badge(t)}`}>{t.paper}</span> {t.parts} parts</span></a></li>)}
   </ul>
   <p><a href="/questions/">All {allTopics.length} topics, micro and macro</a></p>
 

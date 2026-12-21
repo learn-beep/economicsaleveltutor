@@ -13,11 +13,11 @@ const groups = [
 <Base title="Edexcel A-level Economics questions by topic (every paper since 2016)" description="Every Pearson Edexcel Economics A past-paper question since 2016 sorted into 42 topics across the four themes, each with mark schemes, examiner comments and every essay title set." context="questions-index">
   <h1>Questions by topic</h1>
   <p>Every Pearson Edexcel AS and A-level Economics A past-paper question since June 2016, sorted into the topics of the four themes. Each topic page shows every question with its data, mark scheme and the examiner's comment, every 20- and 25-mark essay title set, and filters by paper, year and question type. Paper 3 questions appear under whichever theme they assess.</p>
-  <nav class="tool-strip" aria-label="Themes">{groups.map(([h, key]) => <a href={`#${key.toLowerCase().replace(' ', '-')}`}><Icon name={GROUP_ICON[key]} />{key}</a>)}</nav>
+  <nav class="tool-strip" aria-label="Themes">{groups.map(([h, key]) => <a class={`g-${key.slice(-1)}`} href={`#${key.toLowerCase().replace(' ', '-')}`}><Icon name={GROUP_ICON[key]} />{key}</a>)}</nav>
   {groups.map(([h, key]) => (
     <>
-      <h2 class="strand-head h-ico" id={key.toLowerCase().replace(' ', '-')}><Icon name={GROUP_ICON[key]} />{h}</h2>
-      <ul class="topic-list">
+      <h2 class={`strand-head h-ico g-${key.slice(-1)}`} id={key.toLowerCase().replace(' ', '-')}><Icon name={GROUP_ICON[key]} />{h}</h2>
+      <ul class={`topic-list g-${key.slice(-1)}`}>
         {allTopics.filter((t) => t.paper === key).map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}</span><span class="strand"><span class={`badge badge-${t.paper.replace('Theme ', '')}`}>{t.paper.replace('Theme ', 'T')}</span> {t.parts} parts</span></a></li>)}
       </ul>
     </>
