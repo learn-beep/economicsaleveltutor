@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import b from '../../data/boundaries.json';
 const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
@@ -6,7 +7,7 @@ const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
 <Base title="Edexcel A-level Economics grade boundaries 2022–2026 and grade calculator" description="Every Pearson Edexcel A-level Economics A (9EC0) overall grade boundary since 2022, with a calculator that turns your three paper marks into Pearson's weighted total, a grade and the marks you need for the next one." context="grade-boundaries" leadLine="Short of the grade you need? A tutor can work out exactly where the marks are.">
   <h1>Grade boundaries and grade calculator</h1>
   <p>Each paper is marked out of 100, but Pearson weights them before adding: Papers 1 and 2 count 35% each and Paper 3 30%, which is why the overall boundaries are out of 335 rather than 300. The calculator does the weighting for you. Boundaries move every year with the difficulty of the papers, so use the last few series as a range, not a target.</p>
-  <h2>Grade calculator</h2>
+  <h2 class="h-ico"><Icon name="calculator" />Grade calculator</h2>
   <div class="calc" id="calc">
     <label>Paper 1 mark <input type="number" min="0" max="100" id="p1" inputmode="numeric" /></label>
     <label>Paper 2 mark <input type="number" min="0" max="100" id="p2" inputmode="numeric" /></label>
@@ -15,11 +16,11 @@ const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
     <div class="result" id="result">Enter your marks</div>
     <div class="muted" id="next"></div>
   </div>
-  <h2>A level (9EC0), out of 335 (weighted)</h2>
+  <h2 class="h-ico"><Icon name="chart" />A level (9EC0), out of 335 (weighted)</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th>{grades.map((g) => <th>{g}</th>)}</tr></thead>
     <tbody>{b.alevel.map((r) => <tr><td>{r.series}</td>{grades.map((g) => <td>{r[g]}</td>)}</tr>)}</tbody></table></div>
   <p class="muted">{b.source}</p>
-  <h2>AS (8EC0), out of 160</h2>
+  <h2 class="h-ico"><Icon name="chart" />AS (8EC0), out of 160</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th>{grades.slice(1).map((g) => <th>{g}</th>)}</tr></thead>
     <tbody>{b.as.map((r) => <tr><td>{r.series}</td>{grades.slice(1).map((g) => <td>{r[g]}</td>)}</tr>)}</tbody></table></div>
   <script define:vars={{ rows: b.alevel }}>

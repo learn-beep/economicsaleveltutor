@@ -11,7 +11,7 @@ const n15 = essays.filter((q) => q.marks === 15).length, n25 = essays.filter((q)
 <Base title="Every AQA A-level Economics essay title, by topic, with a timed essay tool" description="All the Section B essay questions (15 and 25 marks) set on AQA A-level Economics Papers 1 and 2 since 2017, and every 25-mark data-response question, grouped by topic, with a timed-essay tool that reveals the mark scheme and levels grid." context="essays" leadLine="Want an examiner's eye on your essays? Message us.">
   <h1>Every essay title, and a timed practice tool</h1>
   <p>Section B of A-level Papers 1 and 2 offers three essays; each is a 15-mark question followed by a 25-mark question on the same theme, and students answer one essay. Here are all {n15} fifteen-mark and {n25} twenty-five-mark essay questions since 2017, and the {dr25.length} twenty-five-mark questions that end each data-response context and the Paper 3 investigation, grouped by topic. Pick one to write under timed conditions (about 22 minutes for a 15-marker and 37 for a 25-marker, the exam's pace of 1.5 minutes a mark), then open the mark scheme with its levels grid and indicative content and award yourself a level.</p>
-  <h2>Timed essay</h2>
+  <h2 class="h-ico"><Icon name="timer" />Timed essay</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
     <div class="chips" data-group="marks"><button class="chip" type="button" data-v="" aria-pressed="true">Any</button><button class="chip" type="button" data-v="e15">Essay, 15 marks</button><button class="chip" type="button" data-v="e25">Essay, 25 marks</button><button class="chip" type="button" data-v="d25">Data response, 25 marks</button></div>
@@ -20,9 +20,9 @@ const n15 = essays.filter((q) => q.marks === 15).length, n25 = essays.filter((q)
   <div id="play" hidden>
     <div class="playbar"><span id="which"></span><span class="timer" id="timer">37:30</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
     <div id="card"></div>
-    <div class="panel"><h3>Award yourself a level</h3><div class="markrow" id="levels"></div><p class="muted" id="levelnote"></p></div>
+    <div class="panel"><h3 class="h-ico"><Icon name="check" />Award yourself a level</h3><div class="markrow" id="levels"></div><p class="muted" id="levelnote"></p></div>
   </div>
-  <h2>All titles by topic</h2>
+  <h2 class="h-ico"><Icon name="book" />All titles by topic</h2>
   {byTopic.map(([t, es, ds]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({es.length + ds.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Marks</th><th>Question</th></tr></thead>
     <tbody>{[...es, ...ds].map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper} Q{q.question}{q.format !== 'Essay' && <span class="muted"> (data response)</span>}</td><td>{q.marks}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{clean(q)}</a></td></tr>)}</tbody></table></div></>)}

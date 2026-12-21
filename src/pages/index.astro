@@ -1,4 +1,5 @@
 ---
+import { GROUP_ICON } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers } from '../lib/data';
 import Icon from '../components/Icon.astro';
@@ -28,16 +29,16 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <a href="/quantitative-skills/"><Icon name="calculator" />Calculations</a>
   </nav>
 
-  <label for="topic-search" class="muted">Find a topic</label>
+  <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. elasticity, multiplier, oligopoly" autocomplete="off" />
 
-  <h2 class="strand-head">Most-examined topics</h2>
+  <h2 class="strand-head h-ico"><Icon name="star" />Most-examined topics</h2>
   <ul class="topic-list" id="topic-list">
-    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span>{t.name}</span><span class="strand"><span class={`badge badge-${t.paper.replace('Theme ', '')}`}>{t.paper.replace('Theme ', 'T')}</span> {t.parts} parts</span></a></li>)}
+    {top.map((t) => <li><a href={`/questions/${t.slug}/`}><span class="t-ico"><Icon name={GROUP_ICON[t.paper] || 'book'} />{t.name}</span><span class="strand"><span class={`badge badge-${t.paper.replace('Theme ', '')}`}>{t.paper.replace('Theme ', 'T')}</span> {t.parts} parts</span></a></li>)}
   </ul>
   <p><a href="/questions/">All {allTopics.length} topics by theme</a></p>
 
-  <h2>Everything on the site</h2>
+  <h2 class="h-ico"><Icon name="layers" />Everything on the site</h2>
   <div class="tiles">
     <a class="tile-card" href="/past-papers/"><Icon name="file" /><strong>Past papers</strong><span>Every 9EC0 and 8EC0 paper since 2016 with a question-by-question table, including the series Pearson no longer hosts</span></a>
     <a class="tile-card" href="/practice/"><Icon name="target" /><strong>Practice</strong><span>Real questions one at a time; instant marking on multiple choice, self-marking on the rest</span></a>

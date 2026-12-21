@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import b from '../../data/boundaries.json';
 const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
@@ -6,7 +7,7 @@ const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
 <Base title="AQA A-level Economics grade boundaries 2022–2026 (7136) and grade calculator" description="Every AQA A-level Economics (7136) and AS (7135) overall grade boundary since 2022, with a calculator that turns your paper marks into a grade and the marks you need for the next one." context="grade-boundaries" leadLine="Short of the grade you need? A tutor can work out exactly where the marks are.">
   <h1>Grade boundaries and grade calculator</h1>
   <p>Each AQA A-level paper is out of 80 and the three are simply added, so the overall boundaries are out of 240; the two AS papers are out of 70 each, 140 in all. Boundaries move every year with the difficulty of the papers, so use the last few series as a range, not a target.</p>
-  <h2>Grade calculator</h2>
+  <h2 class="h-ico"><Icon name="calculator" />Grade calculator</h2>
   <div class="chips" data-group="lvl"><button class="chip" type="button" data-v="A" aria-pressed="true">A level (7136)</button><button class="chip" type="button" data-v="AS" aria-pressed="false">AS (7135)</button></div>
   <div class="calc" id="calc">
     <label>Paper 1 mark <input type="number" min="0" max="80" id="p1" inputmode="numeric" /></label>
@@ -16,10 +17,10 @@ const grades = ['A*', 'A', 'B', 'C', 'D', 'E'];
     <div class="result" id="result">Enter your marks</div>
     <div class="muted" id="next"></div>
   </div>
-  <h2>A level (7136), out of 240</h2>
+  <h2 class="h-ico"><Icon name="chart" />A level (7136), out of 240</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th>{grades.map((g) => <th>{g}</th>)}</tr></thead>
     <tbody>{b.alevel.map((r) => <tr><td>{r.series}</td>{grades.map((g) => <td>{r[g]}</td>)}</tr>)}</tbody></table></div>
-  <h2>AS (7135), out of 140</h2>
+  <h2 class="h-ico"><Icon name="chart" />AS (7135), out of 140</h2>
   <div class="table-wrap"><table><thead><tr><th>Series</th>{grades.slice(1).map((g) => <th>{g}</th>)}</tr></thead>
     <tbody>{b.as.map((r) => <tr><td>{r.series}</td>{grades.slice(1).map((g) => <td>{r[g]}</td>)}</tr>)}</tbody></table></div>
   <p class="muted">{b.source}</p>

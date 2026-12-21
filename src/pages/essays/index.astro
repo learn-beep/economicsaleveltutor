@@ -11,7 +11,7 @@ const n25 = essays.filter((q) => q.marks === 25).length, n20 = essays.length - n
   <h1>Every essay title, and a timed practice tool</h1>
   <p>{n25} twenty-five-mark A-level essays and {n20} twenty-mark AS essays, grouped by topic with the series each appeared in. Pick one to write under timed conditions (30 minutes for a 25-marker, 24 for a 20-marker, the exam's pace of 1.2 minutes a mark), then open the mark scheme with its levels grid and indicative content and award yourself a level.</p>
   <p class="muted">Section C of each A-level paper offers a choice of two 25-mark essays; the AS papers offer a choice of two 20-markers. Both titles of each pair are listed.</p>
-  <h2>Timed essay</h2>
+  <h2 class="h-ico"><Icon name="timer" />Timed essay</h2>
   <div class="panel">
     <div class="chips" id="topic-chips">{byTopic.map(([t]) => <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.name.split(':')[0]}</button>)}</div>
     <div class="chips" data-group="marks"><button class="chip" type="button" data-v="" aria-pressed="true">Either</button><button class="chip" type="button" data-v="25">25-mark (A level)</button><button class="chip" type="button" data-v="20">20-mark (AS)</button></div>
@@ -20,9 +20,9 @@ const n25 = essays.filter((q) => q.marks === 25).length, n20 = essays.length - n
   <div id="play" hidden>
     <div class="playbar"><span id="which"></span><span class="timer" id="timer">30:00</span><button class="btn" type="button" id="starttimer"><Icon name="timer" />Start the clock</button></div>
     <div id="card"></div>
-    <div class="panel"><h3>Award yourself a level</h3><div class="markrow" id="levels"><span>Overall level:</span>{[1, 2, 3, 4].map((l) => <button class="chip" type="button" data-level={l}>{l}</button>)}</div><p class="muted" id="levelnote">Edexcel marks these in two parts: knowledge, application and analysis (levels 1–4, 16 of the 25 marks) and evaluation (levels 1–3, 9 marks). Level 4 analysis needs a developed chain of reasoning with a relevant diagram; top-level evaluation reaches a supported judgement, not a list of "however" points. <em>Level descriptors summarised by the site, to be checked by a tutor.</em></p></div>
+    <div class="panel"><h3 class="h-ico"><Icon name="check" />Award yourself a level</h3><div class="markrow" id="levels"><span>Overall level:</span>{[1, 2, 3, 4].map((l) => <button class="chip" type="button" data-level={l}>{l}</button>)}</div><p class="muted" id="levelnote">Edexcel marks these in two parts: knowledge, application and analysis (levels 1–4, 16 of the 25 marks) and evaluation (levels 1–3, 9 marks). Level 4 analysis needs a developed chain of reasoning with a relevant diagram; top-level evaluation reaches a supported judgement, not a list of "however" points. <em>Level descriptors summarised by the site, to be checked by a tutor.</em></p></div>
   </div>
-  <h2>All titles by topic</h2>
+  <h2 class="h-ico"><Icon name="book" />All titles by topic</h2>
   {byTopic.map(([t, qs]) => <><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({qs.length})</span></h3>
     <div class="table-wrap"><table><thead><tr><th>Series</th><th>Paper</th><th>Marks</th><th>Title</th></tr></thead>
     <tbody>{qs.map((q) => <tr><td>{q.series}</td><td>{q.level === 'AS' ? 'AS ' : ''}{q.paper} Q{q.question}</td><td>{q.marks}</td><td><a href={`/questions/${t.slug}/#${q.id}`}>{title(q)}</a></td></tr>)}</tbody></table></div></>)}

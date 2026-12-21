@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import QuestionCard from '../../components/QuestionCard.astro';
 import { allQuestions } from '../../lib/data';
@@ -23,7 +24,7 @@ const how = {
 <Base title="AQA A-level Economics quantitative skills: every calculation question by skill, with mark schemes" description="Every AQA Economics past-paper question that uses one of the nine quantitative skills in the specification (percentages and percentage points, index numbers, elasticities, costs and revenues, real terms), with mark schemes, plus how each skill is examined." context="quantitative-skills" leadLine="Losing the calculation marks, or not sure how to use the extracts? Message us.">
   <h1>Quantitative skills</h1>
   <p>At least 20% of the A-level marks test the nine quantitative skills in section 7.2 of the AQA specification. On these papers the 2-mark calculation at the start of each context usually wants the answer to a stated number of decimal places with its units. Below is how each one is examined, with every past-paper question tagged to it ({tagged.length} questions, {calcs.length} of them pure calculations). Show the working: a correct method with a slip in the arithmetic still earns most of the marks, and a bare wrong number earns none.</p>
-  <h2>The nine skills</h2>
+  <h2 class="h-ico"><Icon name="calculator" />The nine skills</h2>
   <div class="table-wrap"><table><thead><tr><th>Skill</th><th>In the specification</th><th>How it is examined</th><th>Questions</th></tr></thead>
   <tbody>{order.map((c) => <tr><td><a href={`#${c.replace(' ', '')}`}>{c}</a></td><td>{codes[c].text}</td><td>{how[c] || ''}</td><td>{codes[c].qs.length}</td></tr>)}</tbody></table></div>
   <p class="muted">Explanations written by the site from section 7.2 of the specification and the mark schemes; to be checked by a tutor.</p>

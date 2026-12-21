@@ -6,11 +6,11 @@ import Icon from '../../components/Icon.astro';
   <h1>Mini-mock builder</h1>
   <p>Assembles a paper from real Pearson Edexcel questions in the shape of the exam. A-level Paper 1 and Paper 2 are five short questions (Section A, 25 marks), one data-response question in five parts (Section B, 50 marks) and a 25-mark essay (Section C). Paper 3 is two 50-mark questions, each a data response plus an essay. The AS papers are five 4-mark questions, then one data-response question ending in a 20-mark essay. Data-response questions are kept whole, so the extracts match the parts. Timed at 1.2 minutes a mark, like the real papers.</p>
   <div class="panel" id="setup">
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1 (markets and business behaviour)</button><button class="chip" type="button" data-v="Paper 2">Paper 2 (national and global economy)</button><button class="chip" type="button" data-v="Paper 3">Paper 3 (synoptic)</button></div>
-    <h3>Level</h3>
+    <h3 class="h-ico"><Icon name="layers" />Level</h3>
     <div class="chips" data-group="level"><button class="chip" type="button" data-v="A level" aria-pressed="true">A level</button><button class="chip" type="button" data-v="AS">AS</button></div>
-    <h3>Length</h3>
+    <h3 class="h-ico"><Icon name="timer" />Length</h3>
     <div class="chips" data-group="part"><button class="chip" type="button" data-v="A" aria-pressed="true">Section A only</button><button class="chip" type="button" data-v="B">Section B data response</button><button class="chip" type="button" data-v="C">Section C essay</button><button class="chip" type="button" data-v="full">Full paper</button></div>
     <p class="muted" id="shape"></p>
     <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>

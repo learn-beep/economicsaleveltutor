@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import QuestionCard from '../../components/QuestionCard.astro';
 import { allQuestions, allTopics, topicByslug } from '../../lib/data';
@@ -30,10 +31,10 @@ const families = [
 <Base title="AQA A-level Economics diagrams: every diagram question with the mark scheme's diagram" description="Every AQA Economics past-paper question that asks for or rewards a diagram, by topic, with the mark scheme's own diagram behind the button, plus a checklist of the diagrams the specification expects: supply and demand, taxes and subsidies, externalities, AD/AS, cost curves, monopoly, tariffs, the Phillips curve." context="diagrams" leadLine="Diagrams losing marks for a missing label or a curve the wrong way round? That is the quickest thing a tutor fixes.">
   <h1>Diagrams</h1>
   <p>{qs.length} past-paper questions where a diagram is asked for ("with the help of a diagram") or expected by the mark scheme, by topic, each with the mark scheme behind the button. In AQA's levels a relevant, accurate diagram that is used in the explanation is part of what lifts an answer to the top level; a diagram that is drawn but not referred to earns little.</p>
-  <h2>The diagrams you must be able to draw</h2>
+  <h2 class="h-ico"><Icon name="pen" />The diagrams you must be able to draw</h2>
   <p class="muted">A checklist of the diagram families on the specification, each linked to its topic's questions. Written by the site from the specification and mark schemes; to be checked by a tutor.</p>
   <div class="table-wrap"><table><thead><tr><th>Diagram</th><th>What the mark scheme looks for</th><th>Questions</th></tr></thead>
   <tbody>{families.map(([name, slug, note]) => <tr><td><a href={`/questions/${slug}/`}>{name}</a></td><td>{note}</td><td>{qs.filter((q) => q.topics.includes(slug)).length ? <a href={`#${slug}`}>{qs.filter((q) => q.topics.includes(slug)).length} here</a> : <a href={`/questions/${slug}/`}>topic page</a>}</td></tr>)}</tbody></table></div>
-  <h2>Every diagram question, by topic</h2>
+  <h2 class="h-ico"><Icon name="book" />Every diagram question, by topic</h2>
   {byTopic.map(([t, x]) => <section id={t.slug}><h3><a href={`/questions/${t.slug}/`}>{t.name}</a> <span class="muted">({x.length})</span></h3>{x.map((q) => <QuestionCard q={q} />)}</section>)}
 </Base>

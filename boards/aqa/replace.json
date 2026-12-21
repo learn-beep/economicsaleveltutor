@@ -77,8 +77,8 @@
    "{essays.length} essay parts, {extended.length} other levels-marked responses"
   ],
   [
-   "<h2>Every essay set on this topic</h2>",
-   "<h2>Every Section B essay set on this topic</h2>"
+   "Every essay set on this topic</h2>",
+   "Every Section B essay set on this topic</h2>"
   ],
   [
    "'Every multiple-choice item from Section A of the AS papers and the A-level papers since 2016, with the answer behind the button. The examiners\\' reports never comment on these, so the notes come from the mark schemes.'",

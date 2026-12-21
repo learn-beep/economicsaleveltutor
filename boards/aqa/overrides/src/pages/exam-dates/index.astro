@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import exams from '../../data/exams.json';
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -8,12 +9,12 @@ const table = (rows) => rows;
   <h1>Exam dates: {exams.series}</h1>
   <p class="muted">Days until A-level Paper 1</p>
   <p class="countdown" id="countdown" data-date={exams.alevel[0].date}>—</p>
-  <h2>A level (7136)</h2>
+  <h2 class="h-ico"><Icon name="calendar" />A level (7136)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Paper</th><th>Date</th><th>Session</th><th>Length</th></tr></thead>
     <tbody>{table(exams.alevel).map((e) => <tr><td>{e.name}<br /><span class="muted">{e.code} · {e.marks} marks</span></td><td>{fmt(e.date)}</td><td>{e.session}</td><td>{e.length}</td></tr>)}</tbody>
   </table></div>
-  <h2>AS (7135)</h2>
+  <h2 class="h-ico"><Icon name="calendar" />AS (7135)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Paper</th><th>Date</th><th>Session</th><th>Length</th></tr></thead>
     <tbody>{table(exams.as).map((e) => <tr><td>{e.name}<br /><span class="muted">{e.code} · {e.marks} marks</span></td><td>{fmt(e.date)}</td><td>{e.session}</td><td>{e.length}</td></tr>)}</tbody>

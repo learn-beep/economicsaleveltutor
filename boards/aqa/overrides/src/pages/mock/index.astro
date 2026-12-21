@@ -6,11 +6,11 @@ import Icon from '../../components/Icon.astro';
   <h1>Mini-mock builder</h1>
   <p>Assembles a paper from real AQA questions in the shape of the exam. A-level Papers 1 and 2 are one data-response context (Section A, 40 marks) and one essay (Section B, a 15-mark and a 25-mark question). Paper 3 is thirty multiple-choice questions (Section A) and the investigation (Section B, 50 marks). The AS papers are twenty multiple-choice questions and one data-response context (50 marks). Contexts, essays and the investigation are kept whole, so the extracts match the parts. Timed at the exam's pace: 1.5 minutes a mark at A level, about 1.3 at AS.</p>
   <div class="panel" id="setup">
-    <h3>Paper</h3>
+    <h3 class="h-ico"><Icon name="file" />Paper</h3>
     <div class="chips" data-group="paper"><button class="chip" type="button" data-v="Paper 1" aria-pressed="true">Paper 1 (markets and market failure)</button><button class="chip" type="button" data-v="Paper 2">Paper 2 (national and international economy)</button><button class="chip" type="button" data-v="Paper 3">Paper 3 (economic principles and issues)</button></div>
-    <h3>Level</h3>
+    <h3 class="h-ico"><Icon name="layers" />Level</h3>
     <div class="chips" data-group="level"><button class="chip" type="button" data-v="A level" aria-pressed="true">A level</button><button class="chip" type="button" data-v="AS">AS</button></div>
-    <h3>Length</h3>
+    <h3 class="h-ico"><Icon name="timer" />Length</h3>
     <div class="chips" data-group="part"><button class="chip" type="button" data-v="A" aria-pressed="true">Section A only</button><button class="chip" type="button" data-v="B">Section B only</button><button class="chip" type="button" data-v="full">Full paper</button></div>
     <p class="muted" id="shape"></p>
     <div><button class="btn btn-accent" type="button" id="build">Build my mock</button></div>

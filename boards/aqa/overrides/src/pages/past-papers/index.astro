@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { allPapers, PEARSON_MATERIALS } from '../../lib/data';
 const seriesList = [...new Set(allPapers.map((p) => p.series))];
@@ -10,12 +11,12 @@ const asSeries = seriesList.filter((s) => [1, 2].some((n) => cell(s, '7135', n))
   <h1>AQA A-level Economics past papers</h1>
   <p>Every 7136 and 7135 series AQA has released, and the specimen papers. Each paper page lists every question with its topic, marks and type, and shows the questions with their extracts, mark schemes and examiners' comments.</p>
   <p><a class="btn" href={PEARSON_MATERIALS} rel="noopener">AQA's assessment resources</a></p>
-  <h2>A level (7136)</h2>
+  <h2 class="h-ico"><Icon name="file" />A level (7136)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Series</th><th>Paper 1 (markets and market failure)</th><th>Paper 2 (national and international economy)</th><th>Paper 3 (economic principles and issues)</th></tr></thead>
     <tbody>{aSeries.map((s) => <tr><td>{s}</td>{[1, 2, 3].map((n) => { const p = cell(s, '7136', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>
   </table></div>
-  <h2 id="as">AS (7135)</h2>
+  <h2 id="as" class="h-ico"><Icon name="file" />AS (7135)</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Series</th><th>Paper 1 (the operation of markets and market failure)</th><th>Paper 2 (the national economy in a global context)</th></tr></thead>
     <tbody>{asSeries.map((s) => <tr><td>{s}</td>{[1, 2].map((n) => { const p = cell(s, '7135', n); return <td>{p ? <a href={`/past-papers/${p.slug}/`}>{p.paper}</a> : '—'}</td>; })}</tr>)}</tbody>
