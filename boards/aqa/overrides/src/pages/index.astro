@@ -1,17 +1,25 @@
 ---
-import { GROUP_ICON } from '../lib/icons.js';
+import { GROUP_ICON, iconSvg } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers } from '../lib/data';
 import Icon from '../components/Icon.astro';
 const order = ['supply-and-demand', 'price-elasticity-of-demand', 'externalities', 'government-intervention-in-markets', 'government-failure', 'market-structures-and-efficiency', 'oligopoly', 'labour-market', 'poverty-and-inequality', 'aggregate-demand', 'economic-growth-and-the-trade-cycle', 'inflation', 'monetary-policy', 'fiscal-policy', 'supply-side-policies', 'globalisation-and-trade', 'balance-of-payments', 'exchange-rates'];
 const top = order.map((s) => allTopics.find((t) => t.slug === s)).filter(Boolean);
-const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts }));
+const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts, g: (t.paper === 'Micro' ? 1 : 2), k: GROUP_ICON[t.paper] || 'book' }));
+const icons = Object.fromEntries([...new Set(topics.map((t) => t.k))].map((k) => [k, iconSvg(k)]));
 const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).sort((a, b) => Number(b.split(' ')[1]) - Number(a.split(' ')[1]))[0];
 const badge = (t) => (t.paper === 'Micro' ? 1 : 2);
 ---
 <Base title="AQA A-level Economics (7136): past-paper questions by topic, mark schemes and tutors" description="Free AQA A-level Economics (7136) and AS (7135) past-paper questions sorted by topic, with mark schemes, levels grids, examiners' comments, practice, a mock builder and grade boundaries." context="home" leadLine="Not sure where to start? Tell us the year group and target grade and we will arrange a trial session.">
   <h1>AQA A-level Economics, one topic at a time</h1>
   <p>{allQuestions.length.toLocaleString()} question parts from {allPapers.length} AQA Economics papers from June 2017 to {latest} (and the specimens), sorted by topic, with the extracts, the mark scheme, its levels grid and the examiners' comment one tap away. Free, no sign-up.</p>
+  <nav class="tool-strip" aria-label="Key tools">
+    <a href="/practice/"><Icon name="target" />Practice</a>
+    <a href="/past-papers/"><Icon name="file" />Past papers</a>
+    <a href="/essays/"><Icon name="pen" />Essays</a>
+    <a href="/diagrams/"><Icon name="chart" />Diagrams</a>
+    <a href="/quantitative-skills/"><Icon name="calculator" />Calculations</a>
+  </nav>
   <p class="muted">AQA A-level 7136 and AS 7135. Section 4.1 of the specification is microeconomics (Paper 1), section 4.2 macroeconomics (Paper 2); Paper 3 draws on both. Topics marked A level only are not in the AS. The June 2026 papers will be added when AQA publishes them, expected in summer 2027.</p>
   <p class="board-note">Studying Pearson Edexcel (9EC0)? <a href="/">Go to the Edexcel section</a>.</p>
 
@@ -20,14 +28,6 @@ const badge = (t) => (t.paper === 'Micro' ? 1 : 2);
     <dl><div><dt>Checklist ticks</dt><dd id="pr-ticks">0</dd></div><div><dt>Questions marked</dt><dd id="pr-q">0</dd></div><div><dt>Weakest topic</dt><dd id="pr-weak">—</dd></div></dl>
     <a href="/planner/">Build a plan from these</a> · <a href="/specification/">Checklist</a>
   </div>
-
-  <nav class="tool-strip" aria-label="Key tools">
-    <a href="/practice/"><Icon name="target" />Practice</a>
-    <a href="/past-papers/"><Icon name="file" />Past papers</a>
-    <a href="/essays/"><Icon name="pen" />Essays</a>
-    <a href="/diagrams/"><Icon name="chart" />Diagrams</a>
-    <a href="/quantitative-skills/"><Icon name="calculator" />Calculations</a>
-  </nav>
 
   <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. elasticity, monopsony, Phillips curve" autocomplete="off" />
@@ -54,7 +54,7 @@ const badge = (t) => (t.paper === 'Micro' ? 1 : 2);
     <a class="tile-card" href="/tutors/"><Icon name="users" /><strong>Tutors</strong><span>Online one-to-one A-level Economics tutoring</span></a>
   </div>
 
-  <script define:vars={{ topics }}>
+  <script define:vars={{ topics, icons }}>
     try {
       const ticks = JSON.parse(localStorage.getItem('malt-aqa-spec') || '{}'), scores = JSON.parse(localStorage.getItem('malt-aqa-scores') || '{}');
       const nTicks = Object.values(ticks).filter(Boolean).length, rows = Object.entries(scores);
@@ -75,7 +75,7 @@ const badge = (t) => (t.paper === 'Micro' ? 1 : 2);
       if (!q) { list.innerHTML = initial; return; }
       const items = topics.filter((t) => t.name.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, '-')));
       list.innerHTML = items.length
-        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span>${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
+        ? items.map((t) => `<li class="g-${t.g}"><a href="/questions/${t.slug}/"><span class="t-ico">${icons[t.k] || ''}${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
         : '<li class="muted">No topic matches that. <a href="/questions/">Browse all topics</a>.</li>';
     });
   </script>

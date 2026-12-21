@@ -1,17 +1,25 @@
 ---
-import { GROUP_ICON } from '../lib/icons.js';
+import { GROUP_ICON, iconSvg } from '../lib/icons.js';
 import Base from '../layouts/Base.astro';
 import { allTopics, allQuestions, allPapers } from '../lib/data';
 import Icon from '../components/Icon.astro';
 const order = ['supply-and-demand','price-elasticity-of-demand','externalities','government-intervention-in-markets','indirect-taxes-and-subsidies','aggregate-demand','national-income-and-the-multiplier','fiscal-and-monetary-policy','supply-side-policies','inflation','revenues-costs-and-profits','labour-market','oligopoly','globalisation-and-trade','trading-blocs-and-protectionism','emerging-and-developing-economies'];
 const top = order.map((s) => allTopics.find((t) => t.slug === s)).filter(Boolean);
-const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts }));
+const topics = allTopics.map((t) => ({ slug: t.slug, name: t.name, parts: t.parts, g: t.paper.slice(-1), k: GROUP_ICON[t.paper] || 'book' }));
+const icons = Object.fromEntries([...new Set(topics.map((t) => t.k))].map((k) => [k, iconSvg(k)]));
 const current = allQuestions.filter((q) => !q.notCurrentSpec).length;
 const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).sort((a, b) => Number(b.split(' ')[1]) - Number(a.split(' ')[1]))[0];
 ---
 <Base title="Edexcel A-level Economics: past-paper questions by topic, mark schemes and tutors" context="home" leadLine="Not sure where to start? Tell us the year group and target grade and we will arrange a trial session.">
   <h1>Edexcel A-level Economics, one topic at a time</h1>
   <p>{current.toLocaleString()} question parts from {allPapers.length} Pearson Edexcel Economics A papers from June 2016 to {latest}, sorted by topic, with the data, the mark scheme and the examiner's comment one tap away. Free, no sign-up.</p>
+  <nav class="tool-strip" aria-label="Key tools">
+    <a href="/practice/"><Icon name="target" />Practice</a>
+    <a href="/past-papers/"><Icon name="file" />Past papers</a>
+    <a href="/essays/"><Icon name="pen" />Essays</a>
+    <a href="/diagrams/"><Icon name="chart" />Diagrams</a>
+    <a href="/quantitative-skills/"><Icon name="calculator" />Calculations</a>
+  </nav>
   <p class="muted">Pearson Edexcel A-level 9EC0 and AS 8EC0. Themes 1 and 2 are the AS content; Themes 3 and 4 are A-level only. The June 2026 papers will be added when Pearson publishes them.</p>
   <p class="board-note">Studying AQA (7136 / 7135)? <a href={'/a' + 'qa/'}>Go to the AQA section</a>: every AQA paper since 2017, sorted by the same topics, with mark schemes and examiners' comments.</p>
 
@@ -20,14 +28,6 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <dl><div><dt>Checklist ticks</dt><dd id="pr-ticks">0</dd></div><div><dt>Questions marked</dt><dd id="pr-q">0</dd></div><div><dt>Weakest topic</dt><dd id="pr-weak">—</dd></div></dl>
     <a href="/planner/">Build a plan from these</a> · <a href="/specification/">Checklist</a>
   </div>
-
-  <nav class="tool-strip" aria-label="Key tools">
-    <a href="/practice/"><Icon name="target" />Practice</a>
-    <a href="/past-papers/"><Icon name="file" />Past papers</a>
-    <a href="/essays/"><Icon name="pen" />Essays</a>
-    <a href="/diagrams/"><Icon name="chart" />Diagrams</a>
-    <a href="/quantitative-skills/"><Icon name="calculator" />Calculations</a>
-  </nav>
 
   <label for="topic-search" class="muted h-ico"><Icon name="search" />Find a topic</label>
   <input id="topic-search" class="search" type="search" placeholder="e.g. elasticity, multiplier, oligopoly" autocomplete="off" />
@@ -54,7 +54,7 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
     <a class="tile-card" href="/tutors/"><Icon name="users" /><strong>Your tutor</strong><span>Liane: former Edexcel examiner, twenty years teaching Economics, online one-to-one</span></a>
   </div>
 
-  <script define:vars={{ topics }}>
+  <script define:vars={{ topics, icons }}>
     try {
       const ticks = JSON.parse(localStorage.getItem('malt-spec') || '{}'), scores = JSON.parse(localStorage.getItem('malt-scores') || '{}');
       const nTicks = Object.values(ticks).filter(Boolean).length, rows = Object.entries(scores);
@@ -75,7 +75,7 @@ const latest = allPapers.filter((p) => p.kind === 'exam').map((p) => p.series).s
       if (!q) { list.innerHTML = initial; return; }
       const items = topics.filter((t) => t.name.toLowerCase().includes(q) || t.slug.includes(q.replace(/\s+/g, '-')));
       list.innerHTML = items.length
-        ? items.map((t) => `<li><a href="/questions/${t.slug}/"><span>${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
+        ? items.map((t) => `<li class="g-${t.g}"><a href="/questions/${t.slug}/"><span class="t-ico">${icons[t.k] || ''}${t.name}</span><span class="strand">${t.parts} parts</span></a></li>`).join('')
         : '<li class="muted">No topic matches that. <a href="/questions/">Browse all topics</a>.</li>';
     });
   </script>
