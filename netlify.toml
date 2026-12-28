@@ -18,3 +18,9 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old photo path (spelling corrected to Liane)
+[[redirects]]
+  from = "/tutors/lianne.webp"
+  to = "/tutors/liane.webp"
+  status = 301
