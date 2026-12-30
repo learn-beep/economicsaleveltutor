@@ -11,7 +11,7 @@ const qs = paper.questions.map((id) => byId.get(id)).filter(Boolean);
 const old = qs.filter((q) => q.notCurrentSpec).length;
 const title = `${paper.series} ${paper.qual === 'AS' ? 'AS ' : ''}${paper.paper} (${paper.spec}/${paper.paperNo})`;
 ---
-<Base title={`Edexcel Economics ${title}: questions, mark scheme and examiner's report by question`} description={`Every question in Edexcel Economics ${title} with its topic, marks and AO split, the mark scheme and the examiner's comments.`} context={`paper:${paper.slug}`} leadLine="Want a paper marked and gone through with you? Message us.">
+<Base title={`Edexcel Economics ${title}: questions, mark scheme and examiner's report`} description={`Every question in Edexcel Economics ${title} with its topic, marks and AO split, the mark scheme and the examiner's comments.`} context={`paper:${paper.slug}`} leadLine="Want a paper marked and gone through with you? Message us.">
   <h1>{paper.series}: {paper.qual === 'AS' ? 'AS ' : ''}{paper.paper}</h1>
   <p class="muted">{paper.total} marks · {qs.length} question parts · <a href={PEARSON_MATERIALS} rel="noopener">Paper, mark scheme and report on Pearson's site</a>{paper.series.startsWith('October 2020') ? ' · The October 2020 papers are the papers printed for the cancelled summer 2020 exams' : ''}</p>
   <h2 class="h-ico"><Icon name="checklist" />Question by question</h2>
